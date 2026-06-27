@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 8 - Advanced Server Features</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.5/font/bootstrap-icons.min.css">
+  <style>
+    :root {
+      --primary: #4F46E5;
+      --primary-hover: #4338CA;
+      --bg: #F9FAFB;
+      --surface: #FFFFFF;
+      --text-main: #111827;
+      --text-muted: #6B7280;
+      --border: #E5E7EB;
+      --success: #10B981;
+      --warning: #F59E0B;
+    }
+    
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 2rem;
+      box-sizing: border-box;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 800px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 2.5rem;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+      border: 1px solid var(--border);
+      margin-bottom: 2rem;
+    }
+
+    .header-section {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    h1 {
+      margin: 0 0 0.5rem 0;
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.025em;
+    }
+
+    p.subtitle {
+      color: var(--text-muted);
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .grid-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    @media (max-width: 650px) {
+      .grid-layout { grid-template-columns: 1fr; }
+    }
+
+    .feature-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .feature-box h3 {
+      margin-top: 0;
+      font-size: 1.25rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 0.85rem 1.5rem;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.2);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--text-main);
+      border: 1px dashed var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background-color: var(--surface);
+    }
+
+    .result-box {
+      margin-top: 1.25rem;
+      padding: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-family: monospace;
+      min-height: 80px;
+      word-break: break-all;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      align-self: flex-start;
+    }
+    
+    .badge-cache { background: #ECFDF5; color: var(--success); border: 1px solid #A7F3D0; }
+    .badge-server { background: #FEF3C7; color: var(--warning); border: 1px solid #FDE68A; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="card">
+      <div class="header-section">
+        <div style="font-size: 2.75rem; color: var(--primary); margin-bottom: 0.5rem;">
+          <i class="bi bi-cpu-fill"></i>
+        </div>
+        <h1>Data Meets Intelligence</h1>
+        <p class="subtitle">Middleware, Memory Caching & Background Queues</p>
+      </div>
+
+      <div class="grid-layout">
+        <!-- Background Jobs -->
+        <div class="feature-box">
+          <h3><i class="bi bi-clock-history"></i> Background Jobs</h3>
+          <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 0.5rem; line-height: 1.5;">
+            Triggers a non-blocking queue. The server processes the job asynchronously over 5 seconds.
+          </p>
+          <button class="btn btn-primary" onclick="startJob()">
+            <i class="bi bi-play-fill"></i> Start Background Job
+          </button>
+          <div class="result-box" id="jobResult" style="color: var(--text-muted); text-align: center;">No active jobs.</div>
+        </div>
+
+        <!-- Server Caching -->
+        <div class="feature-box">
+          <h3><i class="bi bi-lightning-charge-fill"></i> Data Caching</h3>
+          <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 0.5rem; line-height: 1.5;">
+            Server intercepts request. First fetch is simulated slow (2s). Subsequent fetches are cached (0s).
+          </p>
+          <button class="btn btn-outline" onclick="fetchData()">
+            <i class="bi bi-cloud-arrow-down"></i> Fetch Analytics Data
+          </button>
+          <div class="result-box" id="cacheResult" style="color: var(--text-muted); text-align: center;">Click to load data...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- Background Job Logic ---
+    let currentJobId = null;
+    let jobInterval = null;
+
+    async function startJob() {
+      const resultBox = document.getElementById('jobResult');
+      resultBox.style.textAlign = 'left';
+      resultBox.innerHTML = '<i class="bi bi-hourglass-split"></i> Submitting job...';
+
+      try {
+        const res = await fetch('/api/jobs', { method: 'POST' });
+        const data = await res.json();
+        
+        currentJobId = data.jobId;
+        resultBox.innerHTML = `Job <b>#${currentJobId}</b> added to queue.<br><br><span style="color: var(--warning)"><i class="bi bi-arrow-repeat"></i> Polling status...</span>`;
+        
+        if(jobInterval) clearInterval(jobInterval);
+        
+        jobInterval = setInterval(checkJobStatus, 1000);
+      } catch (e) {
+        resultBox.innerHTML = '<span style="color:var(--danger)">Failed to communicate with server.</span>';
+      }
+    }
+
+    async function checkJobStatus() {
+      if (!currentJobId) return;
+      
+      const resultBox = document.getElementById('jobResult');
+      try {
+        const res = await fetch(`/api/jobs/${currentJobId}`);
+        const data = await res.json();
+
+        if (data.status === 'completed') {
+          clearInterval(jobInterval);
+          resultBox.innerHTML = `<span style="color:var(--success); font-weight: 600;"><i class="bi bi-check-circle-fill"></i> Job Completed!</span><br><br>${data.result}`;
+        } else {
+          resultBox.innerHTML = `Job <b>#${currentJobId}</b><br><br>Status: <span style="color:var(--warning)">${data.status.toUpperCase()}...</span>`;
+        }
+      } catch (e) {
+        clearInterval(jobInterval);
+        resultBox.innerHTML = '<span style="color:var(--danger)">Error checking job status.</span>';
+      }
+    }
+
+    // --- Caching Logic ---
+    async function fetchData() {
+      const resultBox = document.getElementById('cacheResult');
+      resultBox.style.textAlign = 'left';
+      resultBox.innerHTML = '<i class="bi bi-hourglass-split"></i> <i>Loading heavy data...</i>';
+      
+      const startTime = Date.now();
+      try {
+        const res = await fetch('/api/data');
+        const data = await res.json();
+        const duration = Date.now() - startTime;
+        
+        const badgeClass = data.source === 'cache' ? 'badge-cache' : 'badge-server';
+        const icon = data.source === 'cache' ? 'bi-lightning-fill' : 'bi-database-fill';
+        
+        resultBox.innerHTML = `
+          <span class="badge ${badgeClass}"><i class="bi ${icon}"></i> Served from: ${data.source.toUpperCase()}</span>
+          <div>Time taken: <b>${duration}ms</b></div>
+          <br>
+          <div style="font-size: 0.8rem; color: var(--text-muted);">
+            Data: ${JSON.stringify(data.data.items)}<br>
+            Timestamp: ${data.data.calculatedTimestamp}
+          </div>
+        `;
+      } catch (e) {
+        resultBox.innerHTML = '<span style="color:var(--danger)">Failed to fetch data from server.</span>';
+      }
+    }
+  </script>
+</body>
+</html>
